@@ -1,0 +1,9 @@
+apiVersion: v2
+name: cloud-native-microservice
+description: A production-ready Helm chart for Kubernetes microservices with automated HPA and Prometheus ServiceMonitors.
+type: application
+version: 1.4.0
+appVersion: "2.1.0"
+maintainers:
+  - name: Yukihara64
+    email: devops@example.com
