@@ -1,0 +1,30 @@
+name: "☸️ GitOps & Helm Manifest Validation"
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  lint-and-validate:
+    name: "🔍 Lint Helm Charts & Kubernetes Manifests"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: "v3.14.0"
+
+      - name: Run Helm Lint on Microservice Chart
+        run: |
+          helm lint apps/microservices/demo-app-chart/
+
+      - name: Validate Root Application YAML Syntax
+        run: |
+          python -c "import yaml; yaml.safe_load(open('apps/root-application.yaml'))"
+          echo "✅ Root App-of-Apps manifest syntax valid."
